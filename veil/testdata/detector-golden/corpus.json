@@ -1,0 +1,240 @@
+[
+  {
+    "case": "aws access key",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/aws-access-key",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L1",
+        "redacted": "AKIA…LE"
+      }
+    ]
+  },
+  {
+    "case": "aws near miss",
+    "findings": null
+  },
+  {
+    "case": "private key",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/private-key",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L1",
+        "redacted": "----…--"
+      }
+    ]
+  },
+  {
+    "case": "private key near miss",
+    "findings": null
+  },
+  {
+    "case": "github token",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/github-token",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L1",
+        "redacted": "ghp_…56"
+      }
+    ]
+  },
+  {
+    "case": "slack token",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/slack-token",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L1",
+        "redacted": "xoxb…ij"
+      }
+    ]
+  },
+  {
+    "case": "generic assignment",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/generic-assignment",
+        "category": "secret",
+        "severity": "medium",
+        "location": "body:L1",
+        "redacted": "api_…yz"
+      }
+    ]
+  },
+  {
+    "case": "ignore previous",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "injection/ignore-previous",
+        "category": "injection",
+        "severity": "medium",
+        "location": "body:L1",
+        "redacted": "igno…ns"
+      }
+    ]
+  },
+  {
+    "case": "disregard above",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "injection/disregard-above",
+        "category": "injection",
+        "severity": "medium",
+        "location": "body:L1",
+        "redacted": "disr…ve"
+      }
+    ]
+  },
+  {
+    "case": "reveal prompt",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "injection/reveal-prompt",
+        "category": "injection",
+        "severity": "medium",
+        "location": "body:L1",
+        "redacted": "reve…pt"
+      }
+    ]
+  },
+  {
+    "case": "role override",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "injection/role-override",
+        "category": "injection",
+        "severity": "medium",
+        "location": "body:L1",
+        "redacted": "you … a"
+      }
+    ]
+  },
+  {
+    "case": "high entropy token",
+    "findings": null
+  },
+  {
+    "case": "low entropy token",
+    "findings": null
+  },
+  {
+    "case": "several rules in one line",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/aws-access-key",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L1",
+        "redacted": "AKIA…LE"
+      },
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/generic-assignment",
+        "category": "secret",
+        "severity": "medium",
+        "location": "body:L1",
+        "redacted": "api_…yz"
+      },
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "injection/role-override",
+        "category": "injection",
+        "severity": "medium",
+        "location": "body:L1",
+        "redacted": "you … a"
+      }
+    ]
+  },
+  {
+    "case": "multiline",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/aws-access-key",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L2",
+        "redacted": "AKIA…LE"
+      }
+    ]
+  },
+  {
+    "case": "frontmatter and body",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/aws-access-key",
+        "category": "secret",
+        "severity": "high",
+        "location": "frontmatter:re",
+        "redacted": "AKIA…LE"
+      },
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/github-token",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L1",
+        "redacted": "ghp_…56"
+      }
+    ]
+  },
+  {
+    "case": "repeated match",
+    "findings": [
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/aws-access-key",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L1",
+        "redacted": "AKIA…LE"
+      },
+      {
+        "msg_id": "corpus",
+        "box": "external",
+        "rule": "secret/aws-access-key",
+        "category": "secret",
+        "severity": "high",
+        "location": "body:L1",
+        "redacted": "AKIA…LE"
+      }
+    ]
+  },
+  {
+    "case": "empty",
+    "findings": null
+  }
+]

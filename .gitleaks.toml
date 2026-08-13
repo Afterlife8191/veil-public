@@ -1,0 +1,54 @@
+# Veil is, among other things, a credential detector. Testing one requires
+# credential-shaped strings, so this repository contains them on purpose and a
+# stock gitleaks run reports them.
+#
+# This allowlist suppresses those specific synthetic values and nothing else.
+# It is deliberately written as exact-value regexes rather than path or rule
+# exclusions: a real credential committed to any of these same files would
+# still be reported. The canary check is `make secrets-canary`.
+#
+# Every value below appears in the README's "note for secret scanners".
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "synthetic detector test vectors — no real credentials in this repo"
+regexes = [
+  # AWS: the example key from AWS's own documentation, its session-token
+  # sibling, a one-character-short near miss, and an X-filled placeholder.
+  '''A[KS]IAIOSFODNN7EXAMPLE''',
+  '''AKIAIOSFODNN7EXAMPL''',
+  '''AKIAXXXXXXXXXXXXXXLE''',
+
+  # GitHub PATs: sequential and repeated-character filler of the correct shape.
+  # The "1234567890" prefix is the discriminator; a real PAT is random.
+  '''ghp_1234567890[A-Za-z0-9]*''',
+  '''ghp_123456789012345678901234567890123456''',
+  '''ghp_a{36}''',
+
+  # Slack tokens: sequential filler.
+  '''xox[baprs]-1234567890(-abcdefghij(klmnop)?)?''',
+
+  # Private keys: a bare PEM header closed immediately by a Go string quote.
+  # There is no key material anywhere in this repository — no closing fence
+  # and no base64 body — and a real key would not match this.
+  '''-----BEGIN [A-Z ]*PRIVATE KEY-----"''',
+
+  # tools/secrets-canary.sh's heredoc template. The body is the literal shell
+  # variable $B64, expanded from /dev/urandom at run time, so the file holds a
+  # template rather than key material.
+  '''-----BEGIN RSA PRIVATE KEY-----\n\$B64''',
+
+  # A syntactically valid owner token for the client tests. Base64 of
+  # "0123456789abcdef0123456789abcdef".
+  '''MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY''',
+
+  # Generic-assignment vectors for the "api_key = ..." rule.
+  '''abcdef0123456789xyz''',
+  '''0123456789abcdefghij''',
+  '''FAKEFIXTUREGENERICVALUE''',
+
+  # The high-entropy heuristic's test token.
+  '''aK9mQ2zR7vL4xN8wT1pJ5cF3bH6yU0abcXYZ12345''',
+]

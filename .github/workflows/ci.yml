@@ -1,0 +1,69 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version-file: go.mod
+
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "gofmt needed on:" && echo "$unformatted" && exit 1
+          fi
+
+      # The file-based core is the part that claims to be dependency-free, so
+      # the claim is enforced rather than merely documented.
+      - name: core is stdlib-only
+        run: make core-deps
+
+      # A tampered or re-tagged module fails the build here rather than being
+      # compiled silently.
+      - name: go mod verify
+        run: go mod verify
+
+      # go.mod and go.sum must already be tidy; a drifting module graph is a
+      # reviewable change, not a side effect of running tests.
+      - name: go mod tidy is a no-op
+        run: |
+          cp go.mod go.mod.orig && cp go.sum go.sum.orig
+          go mod tidy
+          if ! diff -q go.mod go.mod.orig >/dev/null || ! diff -q go.sum go.sum.orig >/dev/null; then
+            echo "go mod tidy changed go.mod/go.sum; commit the tidied files" >&2
+            diff -u go.mod.orig go.mod || true
+            diff -u go.sum.orig go.sum || true
+            exit 1
+          fi
+          rm -f go.mod.orig go.sum.orig
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go build
+        run: go build ./...
+
+      - name: go test
+        run: go test ./...
+
+      - name: go test -race
+        run: go test -race ./...
+
+      # Both demos are documented in the README, so they are covered like any
+      # other claim: offline, no credentials, and they must exit clean.
+      - name: demo (v1 file store)
+        run: sh demo/demo.sh
+
+      - name: demo (v2 coordinator)
+        run: sh demo/coordinator-demo.sh
